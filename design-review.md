@@ -1,7 +1,7 @@
 # Design Review
 
 **Project:** PDF Document Upload Web Interface  
-**Jira Ticket:** EPMCDMETST-39200  
+**Jira Ticket:** EPMCDMETST-77260  
 **Review Date:** 2026-12-07  
 **Reviewer:** SDLC Design Review Agent (Step 03)  
 **Artifacts Reviewed:**

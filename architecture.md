@@ -1,7 +1,7 @@
 # Architecture Document
 
 **Project:** PDF Document Upload (Web UI)  
-**Jira Ticket:** EPMCDMETST-39200 — Users can upload a single PDF document through the UI  
+**Jira Ticket:** EPMCDMETST-77260 — Users can upload a single PDF document through the UI  
 **Source:** requirements.md v2.0 (derived from user-story.md)  
 **Date:** 2026-12-07  
 **Version:** 2.0  

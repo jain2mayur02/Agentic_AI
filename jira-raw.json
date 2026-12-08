@@ -2,7 +2,7 @@
     "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
     "id": "13928478",
     "self": "https://jiraeu.epam.com/rest/api/2/issue/13928478",
-    "key": "EPMCDMETST-39200",
+    "key": "EPMCDMETST-77260",
     "fields": {
         "customfield_38400": {
             "self": "https://jiraeu.epam.com/rest/api/2/customFieldOption/102990",
@@ -149,7 +149,7 @@
             "total": 0
         },
         "votes": {
-            "self": "https://jiraeu.epam.com/rest/api/2/issue/EPMCDMETST-39200/votes",
+            "self": "https://jiraeu.epam.com/rest/api/2/issue/EPMCDMETST-77260/votes",
             "votes": 0,
             "hasVoted": false
         },
@@ -197,7 +197,7 @@
         "customfield_30609": null,
         "customfield_32908": null,
         "watches": {
-            "self": "https://jiraeu.epam.com/rest/api/2/issue/EPMCDMETST-39200/watchers",
+            "self": "https://jiraeu.epam.com/rest/api/2/issue/EPMCDMETST-77260/watchers",
             "watchCount": 1,
             "isWatching": true
         },

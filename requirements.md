@@ -1,7 +1,7 @@
 # Requirements Document
 
 **Project:** PDF Document Upload (Web UI)  
-**Jira Ticket:** EPMCDMETST-39200 — Users can upload a single PDF document through the UI  
+**Jira Ticket:** EPMCDMETST-77260 — Users can upload a single PDF document through the UI  
 **Source:** user-story.md (immutable input; all requirements derive from it)  
 **Date:** 2026-12-07  
 **Version:** 2.0  

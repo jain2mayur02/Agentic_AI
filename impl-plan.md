@@ -1,7 +1,7 @@
 # Implementation Plan
 
 **Project:** PDF Document Upload (Web UI)
-**Jira Ticket:** EPMCDMETST-39200
+**Jira Ticket:** EPMCDMETST-77260
 **Date:** 2026-12-07
 **Version:** 2.0
 **Status:** DRAFT. NOT READY FOR IMPLEMENTATION. Blocked by gates G-1 to G-4 (open design-review blockers). Approval gate (SDLC Step 04, Procedure 6) pending: reply `approved` to finalize.

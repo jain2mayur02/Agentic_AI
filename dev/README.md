@@ -135,4 +135,4 @@ The `upload/` directory is created automatically on first upload.
 - Check port 5000 is not already in use
 
 ## License
-Internal EPAM project for EPMCDMETST-39200
+Internal EPAM project for EPMCDMETST-77260

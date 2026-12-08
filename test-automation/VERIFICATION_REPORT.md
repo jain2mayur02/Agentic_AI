@@ -1,7 +1,7 @@
 # Verification Report - PDF Upload System
 
 **Date:** 2026-11-03 (re-run; initial run 2026-05-13)
-**Jira Ticket:** EPMCDMETST-39200
+**Jira Ticket:** EPMCDMETST-77260
 **Verification Agent:** sdlc-step-07-verify
 **Status:** PASSED WITH WARNINGS
 
