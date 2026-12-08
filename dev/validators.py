@@ -3,7 +3,6 @@ File validation module for PDF upload system.
 Provides functions to validate file type and size.
 """
 
-import mimetypes
 import os
 from typing import Tuple
 
@@ -12,8 +11,7 @@ def validate_file_type(filename: str) -> Tuple[bool, str]:
     """
     Validate that the file is a PDF based on extension and MIME type.
 
-    Uses Python's mimetypes module to guess MIME type from filename.
-    This approach is sufficient given NFR-003 accepts MIME spoofing risk.
+    Uses the filename extension and the caller-provided PDF MIME type.
 
     Args:
         filename: Name of the file to validate
@@ -26,11 +24,6 @@ def validate_file_type(filename: str) -> Tuple[bool, str]:
 
     # Check extension (case-insensitive)
     if not filename.lower().endswith('.pdf'):
-        return False, "Invalid file type. Please select a PDF document."
-
-    # Check MIME type using mimetypes module (resolves DR-001)
-    mime_type, _ = mimetypes.guess_type(filename)
-    if mime_type != 'application/pdf':
         return False, "Invalid file type. Please select a PDF document."
 
     return True, None

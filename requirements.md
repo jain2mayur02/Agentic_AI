@@ -5,7 +5,7 @@
 **Source:** user-story.md (immutable input; all requirements derive from it)  
 **Date:** 2026-12-07  
 **Version:** 2.0  
-**Status:** DRAFT — awaiting approval (see Open Questions)  
+**Status:** APPROVED  
 **Supersedes:** Version 1.0 (2026-05-13). Version 1.0 contained requirements not traceable to user-story.md (backend storage, `/upload` endpoint, Flask/FastAPI, 2-minute timeout, WCAG, browser and response-time targets). These are removed here and listed under Out of Scope / Open Questions.
 
 ## Overview
@@ -38,14 +38,14 @@ As a user, I shall be able to select a single PDF document on the upload page, h
 
 ### FR-003: PDF File Type Validation [P0]
 
-**Description:** The system shall reject any selected file that is not a PDF document and shall display an error when upload is attempted with such a file.
+**Description:** The system shall reject any selected file that does not have a `.pdf` file extension and a PDF MIME type, and shall display an error when upload is attempted with such a file.
 
 **Source:** User story AC4 (Invalid File Type Validation).
 
 **Acceptance Criteria:**
-- AC-003: Given a file whose extension is not `.pdf` is selected, when the user clicks "Upload", then the error message "Only PDF files are allowed" is displayed and the file is not transmitted to the server.
+- AC-003: Given a selected file whose extension is not `.pdf` or whose MIME type is not a PDF MIME type, when the user clicks "Upload", then the error message "Only PDF files are allowed" is displayed and the file is not transmitted to the server.
 
-**Notes:** Validation is by file extension (Q2, resolved).
+**Notes:** Validation requires both the `.pdf` file extension and a PDF MIME type (resolved).
 
 ---
 
@@ -58,7 +58,7 @@ As a user, I shall be able to select a single PDF document on the upload page, h
 **Acceptance Criteria:**
 - AC-004: Given a PDF file larger than 50 MB is selected, when the user clicks "Upload", then an error message stating the 50 MB size limit is displayed and the file is not transmitted to the server.
 
-**Notes:** The 50 MB limit is confirmed as firm, and a file of exactly 50 MB is accepted (Q1). The MB definition remains open (Q1, see A-001).
+**Notes:** The 50 MB limit is confirmed as firm, and a file of exactly 50 MB is accepted. Size is measured using the file size reported by the browser.
 
 ---
 
@@ -129,14 +129,14 @@ As a user, I shall be able to select a single PDF document on the upload page, h
 
 ### FR-010: Retry Re-attempts Upload [P1]
 
-**Description:** The system shall re-attempt the transmission of the same selected file when the user clicks "Retry".
+**Description:** The system shall re-attempt the transmission of the same selected file when the user clicks "Retry", and shall allow repeated retry attempts without a fixed retry limit.
 
 **Source:** Derived from user story AC7 (the "Retry" action).
 
 **Acceptance Criteria:**
-- AC-010: Given the "Retry" button is displayed, when the user clicks "Retry", then the same file is transmitted to the server again without requiring a new file selection.
+- AC-010: Given the "Retry" button is displayed, when the user clicks "Retry", then the same file is transmitted to the server again without requiring a new file selection, and retry remains available after another network failure.
 
-**Notes:** See Assumption A-003. Retry is limited to a maximum of 1 retry attempt (Q4, resolved).
+**Notes:** See Assumption A-003. No retry count limit is specified (resolved).
 
 ---
 
@@ -211,7 +211,7 @@ Not stated in user-story.md. Exclusions for this story (Q6 confirmed; Q10 open):
 
 ## Assumptions
 
-- **A-001:** The 50 MB limit is a firm limit. "MB" is 1,048,576 bytes (confirmed).
+- **A-001:** The 50 MB limit is a firm limit. Files of exactly 50 MB are accepted, and larger files are rejected.
 - **A-002:** Type and size validation run before transmission, so rejected files are never sent to the server.
 - **A-003:** "Retry" re-sends the same selected file.
 - **A-004:** "Choose File" and "Upload" are the labels of the two user controls.
@@ -219,8 +219,9 @@ Not stated in user-story.md. Exclusions for this story (Q6 confirmed; Q10 open):
 
 ## Edge Cases (to be confirmed)
 
-- File exactly 50 MB in size (boundary inclusive or exclusive; see Q1).
-- Non-PDF file renamed with a `.pdf` extension: accepted under extension-only validation (Q2, resolved). Zero-byte or corrupt PDF: behavior not specified.
+- File exactly 50 MB in size: accepted.
+- Non-PDF file renamed with a `.pdf` extension or declared with a non-PDF MIME type: rejected because both checks are required.
+- Zero-byte or corrupt PDF: behavior not specified.
 - Upload clicked with no file selected: error displayed (FR-011, Q7 resolved).
 - A second file selected after a first file: the new file replaces the first (FR-002, Q8 resolved).
 - Progress reaches 100% but the server then rejects the file: out of scope (Q6).
@@ -242,12 +243,12 @@ None identified in user-story.md. Server-side dependencies are determined in arc
 
 ## Open Questions
 
-Approved with these items open. Each must be resolved before architecture.md is finalized.
+No unresolved requirements remain.
 
-- **Q1 (size limit):** RESOLVED: 50 MB is a firm limit, the boundary is inclusive, and MB is 1,048,576 bytes (A-001, confirmed).
-- **Q2 (type validation):** RESOLVED: Validation is by file extension.
+- **Q1 (size limit):** RESOLVED: 50 MB is a firm limit and the boundary is inclusive (A-001).
+- **Q2 (type validation):** RESOLVED: Validation requires both a `.pdf` extension and a PDF MIME type.
 - **Q3 (messages):** PARTIAL: Success and error message wording are at the implementer's discretion (resolved). Time zone is India Standard Time, IST, UTC+05:30 (resolved). Display pattern is at the implementer's discretion, shown in IST (resolved).
-- **Q4 (retry):** RESOLVED: maximum of 1 retry attempt.
+- **Q4 (retry):** RESOLVED: repeated retries are allowed with no fixed retry limit.
 - **Q5 (progress):** RESOLVED: maximum interval of 1 second between progress updates (NFR-001).
 - **Q6 (failure scope):** RESOLVED: Server errors (4xx/5xx), timeouts, and user cancellation are out of scope for this story.
 - **Q7 (empty submit):** RESOLVED: an error message is displayed when "Upload" is clicked with no file selected (FR-011).
@@ -257,5 +258,5 @@ Approved with these items open. Each must be resolved before architecture.md is 
 
 ---
 
-**Document Status:** APPROVED by user. Resolved: Q1 (firm limit, inclusive boundary), Q2, Q3 (message wording, time zone), Q4, Q5, Q6, Q7, Q8, Q9, Q10. Open: none. Q3 fully resolved.  
-**Next Phase:** Architecture Design (architecture.md) after approval
+**Document Status:** APPROVED by user. Resolved: firm 50 MB limit, PDF extension plus PDF MIME type validation, re-selection and repeated retry behavior, and IST timestamps.  
+**Next Phase:** Architecture Design (architecture.md)

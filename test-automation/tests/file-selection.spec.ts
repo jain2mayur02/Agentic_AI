@@ -9,7 +9,7 @@ import { UploadPage } from '@/pages/UploadPage';
 
 test.describe('FR-001: File Selection Interface', () => {
 
-  test('AC-001: interface displays clearly labeled Choose PDF File button', async ({ page }) => {
+  test('AC-001: interface displays clearly labeled Choose File button', async ({ page }) => {
     // Arrange
     const uploadPage = new UploadPage(page);
 
@@ -18,7 +18,7 @@ test.describe('FR-001: File Selection Interface', () => {
 
     // Assert
     await expect(uploadPage.selectFileButton).toBeVisible();
-    await expect(uploadPage.selectFileButton).toHaveText('Choose PDF File');
+    await expect(uploadPage.selectFileButton).toHaveText('Choose File');
     await expect(uploadPage.selectFileButton).toBeEnabled();
   });
 
@@ -41,11 +41,11 @@ test.describe('FR-001: File Selection Interface', () => {
 
     // Assert
     await expect(uploadPage.fileInput).toHaveAttribute('type', 'file');
-    await expect(uploadPage.fileInput).toHaveAttribute('accept', '.pdf');
+    await expect(uploadPage.fileInput).toHaveAttribute('accept', '.pdf,application/pdf');
     await expect(uploadPage.fileInput).toHaveAttribute('aria-label', 'Select PDF file');
   });
 
-  test('upload button is initially disabled', async ({ page }) => {
+  test('upload button is visible on the same page', async ({ page }) => {
     // Arrange
     const uploadPage = new UploadPage(page);
 
@@ -54,6 +54,6 @@ test.describe('FR-001: File Selection Interface', () => {
 
     // Assert
     await expect(uploadPage.uploadButton).toBeVisible();
-    await expect(uploadPage.uploadButton).toBeDisabled();
+    await expect(uploadPage.uploadButton).toBeEnabled();
   });
 });

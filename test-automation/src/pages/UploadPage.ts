@@ -20,9 +20,9 @@ export class UploadPage {
     this.page = page;
 
     // Semantic locators preferred per rules
-    this.selectFileButton = page.getByRole('button', { name: 'Choose PDF File' });
-    this.uploadButton = page.getByRole('button', { name: 'Upload File' });
-    this.retryButton = page.getByRole('button', { name: 'Retry Upload' });
+    this.selectFileButton = page.getByRole('button', { name: 'Choose File' });
+    this.uploadButton = page.getByRole('button', { name: 'Upload', exact: true });
+    this.retryButton = page.getByRole('button', { name: 'Retry', exact: true });
     this.pageHeading = page.getByRole('heading', { name: 'PDF Document Upload' });
 
     // Fallback to test IDs where semantic locators aren't available
