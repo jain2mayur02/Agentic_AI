@@ -59,9 +59,7 @@ class TestValidateFileType:
         assert error == "Filename is empty"
 
     def test_validate_file_type_fake_pdf(self):
-        """File with .pdf extension but wrong MIME type should fail."""
-        # Note: mimetypes.guess_type is based on extension, so this will pass
-        # This is expected behavior per NFR-003 (MIME spoofing accepted risk)
+        """Filename-only validation cannot inspect MIME content."""
         is_valid, error = validate_file_type("fake.pdf")
         assert is_valid is True
         assert error is None
@@ -132,13 +130,18 @@ class TestValidateFileSize:
 class TestValidateFile:
     """Test cases for orchestrator validate_file function."""
 
-    def create_file_storage(self, filename: str, size_bytes: int) -> FileStorage:
+    def create_file_storage(
+        self,
+        filename: str,
+        size_bytes: int,
+        content_type: str = "application/pdf",
+    ) -> FileStorage:
         """Helper to create a FileStorage object."""
         content = b'x' * size_bytes
         return FileStorage(
             stream=BytesIO(content),
             filename=filename,
-            content_type="application/pdf"
+            content_type=content_type
         )
 
     def test_validate_file_valid(self):
@@ -151,6 +154,17 @@ class TestValidateFile:
     def test_validate_file_invalid_type(self):
         """Invalid file type should fail validation."""
         file = self.create_file_storage("document.txt", 10 * 1024 * 1024)
+        is_valid, error = validate_file(file)
+        assert is_valid is False
+        assert "Invalid file type" in error
+
+    def test_validate_file_wrong_mime_type(self):
+        """A PDF filename with a non-PDF MIME type should fail."""
+        file = self.create_file_storage(
+            "document.pdf",
+            10 * 1024 * 1024,
+            content_type="text/plain",
+        )
         is_valid, error = validate_file(file)
         assert is_valid is False
         assert "Invalid file type" in error
