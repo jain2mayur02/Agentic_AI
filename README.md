@@ -1,6 +1,6 @@
 # Claude Code AI-in-SDLC Capstone Project
 
-> **An intelligent, agentic SDLC pipeline powered by Claude Code**
+> \*\*An intelligent, agentic SDLC pipeline powered by Claude Code\*\*
 
 This project demonstrates a production-ready implementation of AI-assisted software development lifecycle automation using Claude Code's agent system, Model Context Protocol (MCP) integrations, and specialized skills.
 
@@ -14,25 +14,28 @@ Implementation Plan → Implementation → Code Review → Verification → Pull
 ```
 
 Each phase is handled by a specialized Claude agent that:
-- Reads outputs from previous phases
-- Performs its designated task with domain expertise
-- Produces structured, reviewable artifacts
-- Hands off cleanly to the next phase
+
+* Reads outputs from previous phases
+* Performs its designated task with domain expertise
+* Produces structured, reviewable artifacts
+* Hands off cleanly to the next phase
 
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 ```bash
 # Install Claude Code
 # Download from https://claude.ai/code
 
 # Set up environment variables
-export GITHUB_PERSONAL_ACCESS_TOKEN="ghp_..."
-export EPAM_JIRA_API_TOKEN="..."
-export EPAM_CONFLUENCE_API_TOKEN="..."
+export GITHUB\_PERSONAL\_ACCESS\_TOKEN="ghp\_..."
+export EPAM\_JIRA\_API\_TOKEN="..."
+export EPAM\_CONFLUENCE\_API\_TOKEN="..."
 ```
 
 ### Run the Full Pipeline
+
 ```bash
 # In Claude Code, simply type:
 /sdlc
@@ -42,6 +45,7 @@ export EPAM_CONFLUENCE_API_TOKEN="..."
 ```
 
 ### Run Individual Phases
+
 ```bash
 /sdlc-step-01-requirements  # Extract requirements from Jira
 /sdlc-step-02-architecture  # Design system architecture
@@ -52,20 +56,21 @@ export EPAM_CONFLUENCE_API_TOKEN="..."
 
 ## 📋 The 8 SDLC Phases
 
-| Phase | Skill | Input | Output | Purpose |
-|-------|-------|-------|--------|---------|
-| 1️⃣ Requirements | `/sdlc-step-01-requirements` | user-story.md, Jira | requirements.md | Extract testable FR/NFR/AC |
-| 2️⃣ Architecture | `/sdlc-step-02-architecture` | requirements.md | architecture.md | Design components & data flow |
-| 3️⃣ Design Review | `/sdlc-step-03-design-review` | architecture.md | design-review.md | Critical review with verdict |
-| 4️⃣ Implementation Plan | `/sdlc-step-04-impl-plan` | requirements.md, architecture.md | impl-plan.md | Dependency-ordered task list |
-| 5️⃣ Implementation | `/sdlc-step-05-implementation` | impl-plan.md | dev/**/*.py | Write production Python code |
-| 6️⃣ Review | `/sdlc-step-06-review` | dev/ code | review findings | Self-review for quality/security |
-| 7️⃣ Verification | `/sdlc-step-07-verify` | requirements.md, dev/ | test-automation/**/*.spec.ts | Generate & run Playwright tests |
-| 8️⃣ Pull Request | `/sdlc-step-08-pr` | all artifacts | GitHub PR | Create PR with description/checklist |
+|Phase|Skill|Input|Output|Purpose|
+|-|-|-|-|-|
+|1️⃣ Requirements|`/sdlc-step-01-requirements`|user-story.md, Jira|requirements.md|Extract testable FR/NFR/AC|
+|2️⃣ Architecture|`/sdlc-step-02-architecture`|requirements.md|architecture.md|Design components \& data flow|
+|3️⃣ Design Review|`/sdlc-step-03-design-review`|architecture.md|design-review.md|Critical review with verdict|
+|4️⃣ Implementation Plan|`/sdlc-step-04-impl-plan`|requirements.md, architecture.md|impl-plan.md|Dependency-ordered task list|
+|5️⃣ Implementation|`/sdlc-step-05-implementation`|impl-plan.md|dev/\*\*/\*.py|Write production Python code|
+|6️⃣ Review|`/sdlc-step-06-review`|dev/ code|review findings|Self-review for quality/security|
+|7️⃣ Verification|`/sdlc-step-07-verify`|requirements.md, dev/|test-automation/\*\*/\*.spec.ts|Generate \& run Playwright tests|
+|8️⃣ Pull Request|`/sdlc-step-08-pr`|all artifacts|GitHub PR|Create PR with description/checklist|
 
 ## 🏗️ Architecture
 
 ### Project Structure
+
 ```
 CapstoneProject/
 ├── .claude/                    # Claude Code configuration
@@ -102,48 +107,58 @@ CapstoneProject/
 ```
 
 ### MCP Integration
+
 Configured in `.mcp.json`:
-- **GitHub MCP**: PR creation, issue management
-- **EPAM Jira MCP**: Ticket fetching, requirements extraction
-- **EPAM Confluence MCP**: Documentation retrieval
 
-#### 1. Agent System
-- Clear role definitions
-- Tool restrictions per agent
-- Phase-specific expertise
-- Handoff protocols
+* **GitHub MCP**: PR creation, issue management
+* **EPAM Jira MCP**: Ticket fetching, requirements extraction
+* **EPAM Confluence MCP**: Documentation retrieval
 
-#### 2. Tool Usage
-- `Read` instead of `cat`
-- `Grep` instead of `grep/rg`
-- `Glob` instead of `find`
-- `Edit` instead of `sed/awk`
+#### 1\. Agent System
 
-#### 3. Rules System
-- `claude-code-best-practices.md` - Tool selection, agent patterns
-- `sdlc-workflow.md` - Phase sequencing, quality gates
-- `mcp-integration.md` - MCP server usage
+* Clear role definitions
+* Tool restrictions per agent
+* Phase-specific expertise
+* Handoff protocols
 
-#### 4. Commands & Workflows
-- `quick-start.md` - Getting started commands
-- `common-workflows.md` - Standard patterns
-- `example-prompts.md` - Natural language examples
+#### 2\. Tool Usage
 
-#### 5. Skills vs Prompts
-- Reusable skills in `.claude/skills/`
-- Invoked with `/skill-name`
-- Parameterized and composable
-- Built-in context management
+* `Read` instead of `cat`
+* `Grep` instead of `grep/rg`
+* `Glob` instead of `find`
+* `Edit` instead of `sed/awk`
 
-#### 6. MCP Integration
+#### 3\. Rules System
+
+* `claude-code-best-practices.md` - Tool selection, agent patterns
+* `sdlc-workflow.md` - Phase sequencing, quality gates
+* `mcp-integration.md` - MCP server usage
+
+#### 4\. Commands \& Workflows
+
+* `quick-start.md` - Getting started commands
+* `common-workflows.md` - Standard patterns
+* `example-prompts.md` - Natural language examples
+
+#### 5\. Skills vs Prompts
+
+* Reusable skills in `.claude/skills/`
+* Invoked with `/skill-name`
+* Parameterized and composable
+* Built-in context management
+
+#### 6\. MCP Integration
+
 Configured in `.mcp.json`:
-- **GitHub MCP**: PR creation, issue management
-- **EPAM Jira MCP**: Ticket fetching, requirements extraction
-- **EPAM Confluence MCP**: Documentation retrieval
+
+* **GitHub MCP**: PR creation, issue management
+* **EPAM Jira MCP**: Ticket fetching, requirements extraction
+* **EPAM Confluence MCP**: Documentation retrieval
 
 ## 📚 Usage Examples
 
 ### Example 1: New Feature from Jira
+
 ```
 User: "Fetch EPAM Jira ticket PROJ-1234 and implement it"
 
@@ -158,10 +173,11 @@ Claude:
 8. Runs /sdlc-step-07-verify → generates/runs tests
 9. Runs /sdlc-step-08-pr → creates GitHub PR
 
-Result: Production-ready PR in ~10 minutes
+Result: Production-ready PR in \~10 minutes
 ```
 
 ### Example 2: Bug Fix with Tests
+
 ```
 User: "Fix bug in sync engine and add regression test"
 
@@ -176,6 +192,7 @@ Result: Bug fixed with test coverage
 ```
 
 ### Example 3: Architecture Review
+
 ```
 User: "Review the architecture for scalability issues"
 
@@ -186,52 +203,60 @@ Claude:
    - Scalability concerns (rated by severity)
    - Bottleneck identification
    - Recommended mitigations
-   - Verdict: approve_with_concerns
+   - Verdict: approve\_with\_concerns
 
 Result: Actionable architecture feedback
 ```
 
-## 🔒 Security & Best Practices
+## 🔒 Security \& Best Practices
 
 ### Security Rules (Enforced by `.claude/rules/`)
-- ✅ Never commit secrets (.env, tokens, keys)
-- ✅ Use environment variables: `${env:VAR_NAME}`
-- ✅ Never skip git hooks (--no-verify)
-- ✅ Never use destructive git commands without approval
-- ✅ Validate inputs at system boundaries
-- ✅ No command injection, XSS, SQL injection
+
+* ✅ Never commit secrets (.env, tokens, keys)
+* ✅ Use environment variables: `${env:VAR\_NAME}`
+* ✅ Never skip git hooks (--no-verify)
+* ✅ Never use destructive git commands without approval
+* ✅ Validate inputs at system boundaries
+* ✅ No command injection, XSS, SQL injection
 
 ### Code Quality Rules
-- ✅ Type hints on all Python functions
-- ✅ Error handling for external I/O
-- ✅ No premature abstractions
-- ✅ No comments unless WHY is non-obvious
-- ✅ Test coverage for acceptance criteria
+
+* ✅ Type hints on all Python functions
+* ✅ Error handling for external I/O
+* ✅ No premature abstractions
+* ✅ No comments unless WHY is non-obvious
+* ✅ Test coverage for acceptance criteria
 
 ### SDLC Workflow Rules
-- ✅ Execute phases in strict order (1→2→3→4→5→6→7→8)
-- ✅ Never skip phases
-- ✅ Never implement before planning
-- ✅ Never create PR before verification
-- ✅ Keep commits scoped to current phase
+
+* ✅ Execute phases in strict order (1→2→3→4→5→6→7→8)
+* ✅ Never skip phases
+* ✅ Never implement before planning
+* ✅ Never create PR before verification
+* ✅ Keep commits scoped to current phase
 
 ## 🛠️ Advanced Features
 
 ### Self-Healing Playwright Tests
+
 The `sdlc-qa-self-healing-agent` automatically:
+
 1. Detects failing selectors in Playwright tests
 2. Uses Playwright CLI first to discover resilient locators (falls back to Playwright MCP if needed)
 3. Patches the Page Object Model (POM) with new selectors
 4. Re-runs tests to verify fix
 
 Usage:
+
 ```
 "The test for login is failing with selector not found"
 → Agent auto-heals selector and updates test
 ```
 
 ### Parallel Phase Execution
+
 Independent phases run concurrently:
+
 ```bash
 # Claude spawns 3 agents in parallel
 - Architecture agent (reads requirements.md)
@@ -240,44 +265,52 @@ Independent phases run concurrently:
 ```
 
 ### Memory System
-Cross-session persistence in `.claude/projects/*/memory/`:
+
+Cross-session persistence in `.claude/projects/\*/memory/`:
+
 ```
-- user_preferences.md (code style, review preferences)
-- project_context.md (current sprint, deadlines)
-- feedback_history.md (what worked, what didn't)
-- reference_links.md (Jira queries, Confluence pages)
+- user\_preferences.md (code style, review preferences)
+- project\_context.md (current sprint, deadlines)
+- feedback\_history.md (what worked, what didn't)
+- reference\_links.md (Jira queries, Confluence pages)
 ```
 
 ### Task Management
+
 Built-in task tracking:
+
 ```
 TaskCreate("Implement sync engine")
-TaskUpdate(task_id, status="in_progress")
-TaskUpdate(task_id, status="completed")
+TaskUpdate(task\_id, status="in\_progress")
+TaskUpdate(task\_id, status="completed")
 TaskList() → shows remaining work
 ```
 
 ## 📖 Documentation
 
 ### For Users
-- **Commands**: `.claude/commands/` (6 focused commands)
-- **Workspace Guide**: `CLAUDE.md`
-- **Quick Start**: `.claude/commands/run-full-pipeline.md`
+
+* **Commands**: `.claude/commands/` (6 focused commands)
+* **Workspace Guide**: `CLAUDE.md`
+* **Quick Start**: `.claude/commands/run-full-pipeline.md`
 
 ### For Developers
-- **Agent Specs**: `.claude/agents/*.agent.md`
-- **Skill Specs**: `.claude/skills/*/SKILL.md`
-- **Rules**: `.claude/rules/*.md`
-- **Instructions**: `.claude/instructions/*.md`
+
+* **Agent Specs**: `.claude/agents/\*.agent.md`
+* **Skill Specs**: `.claude/skills/\*/SKILL.md`
+* **Rules**: `.claude/rules/\*.md`
+* **Instructions**: `.claude/instructions/\*.md`
 
 ### For Architects
-- **Architecture**: `architecture.md` (generated by phase 2)
-- **Design Review**: `design-review.md` (generated by phase 3)
-- **Implementation Plan**: `impl-plan.md` (generated by phase 4)
+
+* **Architecture**: `architecture.md` (generated by phase 2)
+* **Design Review**: `design-review.md` (generated by phase 3)
+* **Implementation Plan**: `impl-plan.md` (generated by phase 4)
 
 ## 🧪 Testing
 
 ### Run Verification Tests
+
 ```bash
 # In Claude Code
 /sdlc-step-07-verify
@@ -289,6 +322,7 @@ TaskList() → shows remaining work
 ```
 
 ### Test Structure
+
 ```
 test-automation/
 ├── tests/
@@ -302,6 +336,7 @@ test-automation/
 ## 🤝 Contributing
 
 ### Adding a New SDLC Phase
+
 1. Create agent: `.claude/agents/sdlc-step-XX-newphase.agent.md`
 2. Create skill: `.claude/skills/sdlc-step-XX-newphase/SKILL.md`
 3. Create prompt: `.claude/prompts/sdlc-XX-newphase.prompt.md`
@@ -309,24 +344,28 @@ test-automation/
 5. Update `.claude/rules/sdlc-workflow.md` with phase rules
 
 ### Customizing Agents
-Edit agent frontmatter in `.claude/agents/*.agent.md`:
+
+Edit agent frontmatter in `.claude/agents/\*.agent.md`:
+
 ```yaml
 ---
 name: sdlc-step-05-implementation
 description: "Use when: implementing code under dev/"
-tools: [read, edit, search, execute, todo]
+tools: \[read, edit, search, execute, todo]
 model: sonnet  # or opus, haiku
 ---
 ```
 
 ### Adding Rules
+
 Create new rule in `.claude/rules/`:
+
 ```yaml
 ---
 name: my-custom-rule
 description: Enforces X when Y
 priority: high
-applyTo: "**/*.py"
+applyTo: "\*\*/\*.py"
 ---
 
 # Rule content here
@@ -335,30 +374,33 @@ applyTo: "**/*.py"
 ## 📊 Project Status
 
 ### Current Implementation
-- ✅ 8 SDLC phase agents
-- ✅ MCP integration (GitHub, Jira, Confluence)
-- ✅ Self-healing Playwright tests
-- ✅ Comprehensive rules system
-- ✅ Command reference docs
-- ✅ Example workflows
+
+* ✅ 8 SDLC phase agents
+* ✅ MCP integration (GitHub, Jira, Confluence)
+* ✅ Self-healing Playwright tests
+* ✅ Comprehensive rules system
+* ✅ Command reference docs
+* ✅ Example workflows
 
 ### Roadmap
-- [ ] Phase 9: Deployment automation
-- [ ] Phase 10: Monitoring & alerting
-- [ ] Integration with CI/CD pipelines
-- [ ] Multi-language support (beyond Python)
-- [ ] Visual architecture diagrams
+
+* \[ ] Phase 9: Deployment automation
+* \[ ] Phase 10: Monitoring \& alerting
+* \[ ] Integration with CI/CD pipelines
+* \[ ] Multi-language support (beyond Python)
+* \[ ] Visual architecture diagrams
 
 ## 🐛 Troubleshooting
 
 ### MCP Servers Not Working
+
 ```bash
 # Check MCP configuration
 cat .mcp.json
 
 # Verify environment variables
-echo $GITHUB_PERSONAL_ACCESS_TOKEN
-echo $EPAM_JIRA_API_TOKEN
+echo $GITHUB\_PERSONAL\_ACCESS\_TOKEN
+echo $EPAM\_JIRA\_API\_TOKEN
 
 # Test connection in Claude
 "Check MCP server status"
@@ -366,6 +408,7 @@ echo $EPAM_JIRA_API_TOKEN
 ```
 
 ### Tests Failing
+
 ```bash
 # Triage failures
 /sdlc-step-07-verify
@@ -379,6 +422,7 @@ npx playwright test --debug
 ```
 
 ### Phase Stuck
+
 ```bash
 # Check status
 "What phase am I in?"
@@ -397,17 +441,18 @@ This project is part of an EPAM AI-in-SDLC capstone and is intended for educatio
 
 ## 🙏 Acknowledgments
 
-- **Claude Code** by Anthropic for the agent platform
-- **Model Context Protocol (MCP)** for integrations
-- **EPAM Systems** for the capstone opportunity
-- **Playwright** for test automation framework
+* **Claude Code** by Anthropic for the agent platform
+* **Model Context Protocol (MCP)** for integrations
+* **EPAM Systems** for the capstone opportunity
+* **Playwright** for test automation framework
 
 ## 📞 Support
 
-- **Claude Code Issues**: https://github.com/anthropics/claude-code/issues
-- **EPAM Confluence**: https://kb.epam.com
-- **EPAM Jira**: https://jiraeu.epam.com
+* **Claude Code Issues**: https://github.com/anthropics/claude-code/issues
+* **EPAM Confluence**: https://kb.epam.com
+* **EPAM Jira**: https://jiraeu.epam.com
 
----
+\---
 
 **Built with ❤️ using Claude Code**
+
