@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-03T11:56:38.930Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 317657,
+      "turns": 4,
+      "files": 5,
+      "netLines": 0,
+      "toolCallsTotal": 14,
+      "toolSuccessRate": 100,
+      "totalCostUSD": 0.31622493,
+      "cacheReadCostUSD": 0.03565233,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "mayur_jain@epam.com",
+    "periodStart": "2026-11-03T11:51:17.385Z",
+    "periodEnd": "2026-11-03T11:56:35.042Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "52b838d1-face-43e7-8ba5-76219f264e14",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "codemie-code \"Analyze this codebase\"",
+      "project": "C:\\Users\\MayurJain\\Desktop\\QEWithAI\\CapstoneProjectClude\\CapstoneProject",
+      "branch": "feature/EPMCDMETST-39200-pdf-upload",
+      "startTime": 1793706677385,
+      "durationMs": 317657,
+      "turns": 4,
+      "fileOps": 5,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 14,
+      "toolCallsSuccess": 14,
+      "toolCallsFailure": 0,
+      "models": [
+        "claude-sonnet-4-5-20250929"
+      ],
+      "languages": [
+        "markdown",
+        "python"
+      ],
+      "tools": [
+        {
+          "toolName": "Bash",
+          "totalCalls": 9,
+          "successCount": 9,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Read",
+          "totalCalls": 5,
+          "successCount": 5,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 40,
+        "output": 4664,
+        "cacheRead": 109286,
+        "cacheCreation": 32299,
+        "cacheCreation1h": 32299,
+        "total": 146289
+      },
+      "costUSD": 0.31622493,
+      "cacheReadCostUSD": 0.03565233,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-4-5-20250929",
+          "tokens": {
+            "input": 10,
+            "output": 666,
+            "cacheRead": 13735,
+            "cacheCreation": 14478,
+            "cacheCreation1h": 14478,
+            "total": 28889
+          },
+          "costUSD": 0.1010085,
+          "unpriced": false
+        },
+        {
+          "model": "claude-sonnet-4-5-20250929",
+          "tokens": {
+            "input": 30,
+            "output": 3998,
+            "cacheRead": 95551,
+            "cacheCreation": 17821,
+            "cacheCreation1h": 17821,
+            "total": 117400
+          },
+          "costUSD": 0.21521643000000001,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\MayurJain\\.claude\\projects\\C--Users-MayurJain-Desktop-QEWithAI-CapstoneProjectClude-CapstoneProject\\df9de6a4-ff44-486d-9cdd-397df745372c.jsonl",
+      "costSeries": [
+        {
+          "t": 1793706705652,
+          "cost": 0.1010085,
+          "tokens": 28889
+        },
+        {
+          "t": 1793706716253,
+          "cost": 0.13321089,
+          "tokens": 59719
+        },
+        {
+          "t": 1793706723556,
+          "cost": 0.19549806,
+          "tokens": 97250
+        },
+        {
+          "t": 1793706778597,
+          "cost": 0.31622493,
+          "tokens": 146289
+        }
+      ],
+      "dispatches": [
+        {
+          "kind": "command",
+          "name": "exit",
+          "start": 1793706992907,
+          "durationMs": 0,
+          "id": "command:40ce589e-0093-4669-96b5-f02d2d6a3443:0",
+          "ownerAgentId": "52b838d1-face-43e7-8ba5-76219f264e14",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.29665980000000003,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1793706995042,
+      "rootOwnTokens": {
+        "input": 40,
+        "output": 4664,
+        "cacheRead": 109286,
+        "cacheCreation": 32299,
+        "cacheCreation1h": 32299,
+        "total": 146289
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1793706705652,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.1010085,
+          "tokens": 28889
+        },
+        {
+          "t": 1793706716253,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03220239,
+          "tokens": 30830
+        },
+        {
+          "t": 1793706723556,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06228717,
+          "tokens": 37531
+        },
+        {
+          "t": 1793706778597,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.12072687,
+          "tokens": 49039
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [
+        {
+          "name": "exit",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        }
+      ],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}
